@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Valentine 💖</title>
+  <title>Birthday 🎂</title>
 
   <style>
     :root{
@@ -179,7 +179,7 @@
       background: rgba(255,255,255,.08);
       border:1px solid rgba(255,255,255,.10);
       box-shadow: var(--shadow2);
-      font-weight:1100;
+      font-weight:900;
       letter-spacing:.02em;
       font-size:13px;
       white-space:nowrap;
@@ -201,7 +201,7 @@
       border-radius:999px;
       background: rgba(255,255,255,.07);
       border:1px solid rgba(255,255,255,.10);
-      font-weight:1100;
+      font-weight:900;
       font-size:12px;
       color: rgba(247,242,255,.78);
       white-space:nowrap;
@@ -238,7 +238,7 @@
 
     .title{
       text-align:center;
-      font-weight:1150;
+      font-weight:900;
       letter-spacing:-.03em;
       font-size: clamp(28px, 5vw, 46px);
       margin: 8px 0 8px;
@@ -252,7 +252,7 @@
       text-align:center;
       margin:0 0 16px;
       color: var(--muted);
-      font-weight:950;
+      font-weight:800;
     }
 
     .screen{ display:none; }
@@ -273,7 +273,6 @@
       padding:16px;
     }
 
-
     textarea{
       width:100%;
       border-radius: 16px;
@@ -282,7 +281,7 @@
       border:1px solid rgba(255,255,255,.12);
       color: var(--txt);
       outline:none;
-      font-weight:850;
+      font-weight:800;
       font-size:14px;
       margin-top:10px;
       resize:none;
@@ -305,7 +304,7 @@
       user-select:none;
       padding: 14px 18px;
       border-radius: 999px;
-      font-weight: 1150;
+      font-weight:900;
       letter-spacing:.01em;
       -webkit-tap-highlight-color: transparent;
       min-width: 170px;
@@ -372,7 +371,7 @@
       background: rgba(0,0,0,.22);
       border:1px solid rgba(255,255,255,.12);
       color: rgba(247,242,255,.92);
-      font-weight:1000;
+      font-weight:800;
       text-align:center;
       min-height: 46px;
       display:flex;
@@ -393,7 +392,7 @@
       padding:16px;
       box-shadow: var(--shadow2);
       line-height:1.55;
-      font-weight:900;
+      font-weight:800;
       white-space: pre-wrap;
       min-height: 140px;
       max-height: 260px;
@@ -427,19 +426,19 @@
     .pill h4{
       margin:0 0 6px;
       font-size:14px;
-      font-weight:1150;
+      font-weight:900;
     }
     .pill p{
       margin:0;
       color: rgba(247,242,255,.72);
-      font-weight:900;
+      font-weight:800;
       font-size:13px;
       line-height:1.35;
     }
 
     .love{
       font-size: clamp(30px, 5vw, 54px);
-      font-weight:1200;
+      font-weight:900;
       text-align:center;
       letter-spacing:-.03em;
       margin: 10px 0 0;
@@ -455,7 +454,7 @@
       50%{ transform: translateY(-6px); }
     }
 
-    /* ======= NEW: Big heart photo in middle (animated) ======= */
+    /* Big heart photo in middle */
     .heartPhotoWrap{
       width: min(320px, 78vw);
       aspect-ratio: 1 / 1;
@@ -488,7 +487,6 @@
       50%{ opacity:1; transform: scale(1.04); }
     }
 
-    /* Heart clip for image */
     .heartClip{
       width: 100%;
       height: 100%;
@@ -509,26 +507,24 @@
       background: rgba(255,255,255,.06);
     }
     .heartClip .photoZoom{
-  width:100%;
-  height:100%;
-  animation: photoZoom 6s ease-in-out infinite;
-}
+      width:100%;
+      height:100%;
+      animation: photoZoom 6s ease-in-out infinite;
+    }
 
-.heartClip img{
-  width:100%;
-  height:100%;
-  object-fit: cover;
-  object-position: 50% 40%;  /* change this to move focus */
-  display:block;
+    .heartClip img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      object-position: 50% 40%;
+      display:block;
+      transform: translateY(60px);
+    }
 
-  /* this shifts the pic DOWN so head doesn't cut */
-  transform: translateY(60px);
-}
-
-@keyframes photoZoom{
-  0%,100%{ transform: scale(1.06); }
-  50%{ transform: scale(1.12); }
-}
+    @keyframes photoZoom{
+      0%,100%{ transform: scale(1.06); }
+      50%{ transform: scale(1.12); }
+    }
 
     .heartRing{
       position:absolute;
@@ -558,6 +554,86 @@
       .love{ animation:none !important; }
       .heartPhotoWrap, .heartPhotoWrap::before, .heartClip img, .heartRing { animation:none !important; }
     }
+
+    /* =========================
+       MOBILE RESPONSIVE PATCH
+       ========================= */
+
+    body{ min-height: 100svh; }
+
+    @media (max-height: 760px){
+      body{
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+
+    .wrap{
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: max(14px, env(safe-area-inset-right));
+      padding-top: max(14px, env(safe-area-inset-top));
+      padding-bottom: max(14px, env(safe-area-inset-bottom));
+    }
+
+    .card{ max-height: 92svh; }
+    .inner{
+      max-height: 92svh;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (max-width: 620px){
+      .wrap{ width: min(520px, 96vw); padding: 12px; }
+      .inner{ padding: 16px; }
+
+      .header{ gap: 10px; margin-bottom: 8px; }
+      .steps{ justify-content: flex-start; }
+
+      .avatars{ margin: 8px 0 6px; gap: 10px; }
+      .avatarWrap{ width: 76px; height: 76px; }
+
+      .title{ font-size: clamp(22px, 6.5vw, 34px); }
+      .sub{ font-size: 13px; margin-bottom: 12px; }
+
+      .panel{ padding: 14px; border-radius: 18px; }
+
+      .row{
+        gap: 10px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn{
+        width: 100%;
+        min-width: unset;
+        padding: 14px 16px;
+      }
+
+      textarea{ min-height: 86px; font-size: 14px; }
+
+      .typeBox{
+        min-height: 130px;
+        max-height: 240px;
+        padding: 14px;
+        border-radius: 18px;
+      }
+
+      .heartPhotoWrap{
+        width: min(260px, 78vw);
+        margin-top: 8px;
+      }
+      .heartClip img{
+        transform: translateY(38px);
+        object-position: 50% 42%;
+      }
+      .love{ font-size: clamp(28px, 8vw, 44px); }
+    }
+
+    @media (max-width: 380px){
+      .chip{ font-size: 12px; padding: 8px 10px; }
+      .step{ font-size: 11px; padding: 7px 9px; }
+      .heartPhotoWrap{ width: min(230px, 80vw); }
+      .heartClip img{ transform: translateY(28px); }
+    }
   </style>
 </head>
 
@@ -582,7 +658,7 @@
       <div class="inner">
 
         <div class="header">
-          <div class="chip"><span class="dot"></span><span id="modeText">Private Valentine</span></div>
+          <div class="chip"><span class="dot"></span><span id="modeText">Birthday Surprise</span></div>
 
           <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end;">
             <button class="btn no" type="button" id="musicBtn" style="min-width:auto; padding:10px 14px;">
@@ -590,10 +666,10 @@
             </button>
 
             <div class="steps">
-              <div class="step active" id="st1">Ask</div>
+              <div class="step active" id="st1">Wish</div>
               <div class="step" id="st2">Msg</div>
               <div class="step" id="st3">Vibes</div>
-              <div class="step" id="st4">Love</div>
+              <div class="step" id="st4">🎂</div>
             </div>
           </div>
         </div>
@@ -606,20 +682,20 @@
             </div>
           </div>
 
-          <div class="title">Kashish… will u be my <span>valentine</span>? ✨</div>
-          <p class="sub">Choose one 😌</p>
+          <div class="title">Kashish… <span>Happy Birthday</span> 🎂✨</div>
+          <p class="sub">It’s your 28th 😌</p>
 
           <div class="panel">
             <div class="row">
-              <button class="btn yes" type="button" id="yesBtn">Yes 💖</button>
-              <button class="btn no" type="button" id="noBtn">No 😶</button>
+              <button class="btn yes" type="button" id="yesBtn">Open 🎁</button>
+              <button class="btn no" type="button" id="noBtn">Not now 😶</button>
             </div>
 
-            <textarea id="msg" placeholder="Optional: write me a message… (or leave empty)"></textarea>
+            <textarea id="msg" placeholder="Optional: write me a reply… (or leave empty)"></textarea>
 
             <button class="btn next" type="button" id="nextBtn" disabled>Next →</button>
 
-            <div class="toast" id="status">Pick Yes or No, then press Next.</div>
+            <div class="toast" id="status">Tap Open (or Not now), then press Next.</div>
           </div>
         </section>
 
@@ -652,9 +728,9 @@
           </div>
         </section>
 
-        <!-- SCREEN 4: LOVE (with BIG HEART PHOTO) -->
+        <!-- SCREEN 4: END -->
         <section class="screen" id="screenEnd">
-          <div class="title" id="endTitle">💫</div>
+          <div class="title" id="endTitle">🎂</div>
           <p class="sub" id="endSub">…</p>
           <div class="panel" id="endPanel" style="text-align:center;"></div>
 
@@ -665,12 +741,12 @@
 
         <!-- SCREEN 5: LOCKED -->
         <section class="screen" id="screenLocked">
-          <div class="title">Already answered 🤍</div>
-          <p class="sub">Thank u 😌</p>
+          <div class="title">Already opened 🤍</div>
+          <p class="sub">Hope u smiled 😌</p>
 
           <div class="panel" style="text-align:center;">
             <div style="font-size:60px; margin:18px 0;">🔒</div>
-            <p style="font-weight:950; line-height:1.55; color:rgba(247,242,255,.85); margin:0;">
+            <p style="font-weight:800; line-height:1.55; color:rgba(247,242,255,.85); margin:0;">
               This page was already submitted.<br>
               U can close it now.
             </p>
@@ -684,15 +760,15 @@
 <script>
   // Google Form
   const FORM_ID = "1FAIpQLSdmE2aRxXtMWZg0Ns1NR2Kb_Xu5u2xDZo9PJsdq291UmSBu0Q";
-  const ENTRY_ANSWER = "1050900231"; // Yes/No
+  const ENTRY_ANSWER = "1050900231"; // Open/Not now
   const ENTRY_MSG    = "1644173997"; // message
   const ENTRY_NAME   = "1799385061"; // name
   const FIXED_NAME   = "Kashish";
 
   // RUN ONCE (per device/browser)
-  const SUBMIT_KEY = "valentine_submitted_v1";
+  const SUBMIT_KEY = "birthday_opened_v1";
   // IMPORTANT: keep this commented when you send it
-   localStorage.removeItem(SUBMIT_KEY);
+  // localStorage.removeItem(SUBMIT_KEY);
 
   const isSubmitted = () => localStorage.getItem(SUBMIT_KEY) === "1";
   const lockSubmitted = () => localStorage.setItem(SUBMIT_KEY, "1");
@@ -703,7 +779,7 @@
   }
 
   // ===== Background audio (starts after user interaction) =====
-  //const bgAudio = document.getElementById("bgAudio");
+  const bgAudio = document.getElementById("bgAudio");
   const musicBtn = document.getElementById("musicBtn");
   let musicOn = false;
 
@@ -734,46 +810,43 @@
   window.addEventListener("pointerdown", enableMusicOnce, { once:true });
   window.addEventListener("keydown", enableMusicOnce, { once:true });
 
-  // ====== Your messages ======
-  const SPECIAL_YES = [
-  `
-Kashish 😌💖
-I’m really happy u said YES.
-That day we met meant a lot to me.Your energy, your honesty,the way we talked…Everything felt right.I’m a man of my word that’s why for me it’s so meaningful I always say that and do that if someone gives u respect just give it back the same way when I felt that I was like yeah wow seriously I always want it to be like that I just want that whatever I can do for u I will u have a dream and now that’s in my mind I didn’t bring it up because I wanted to talk about life but ur dream is now my dream we’ll build it together inshallah we’ll work hard and build our empire we’ll stand side by side and achieve a lot inshallah don’t worry about external things I’m with u so I won’t let anything affect us I’ve said what I needed to this is how I feel and I had to share it honestly.We’ll grow together Inshallah.
-I’m with u always 🤍
+  // ====== Birthday message ======
+  const SPECIAL_OPEN = [
+`Happy 28th Birthday Kashish 🎂✨
 
-— Ashfaq
-`
+I hope this year brings u peace, happiness, and everything u’ve been working for.
+U deserve good things, good people, and good moments.
+
+Enjoy ur day properly 😌🤍
+
+— Ashfaq`
   ].join("\n");
 
-  const SPECIAL_NO = [
-    "Kashish… 😌",
+  const SPECIAL_NOTNOW = [
+    "No worries 😌",
     "",
-    "Thank u for being honest 🤍",
-    "No hard feelings at all.",
-    "Good luck with everything.",
-    "Have a really nice day 😌",
+    "Whenever u open it, it’ll still be here 🎂🤍",
     "",
     "— Ashfaq"
   ].join("\n");
 
-  // VIBES
-  const VIBES_YES = [
-    { t:"✨ Your vibe", d:"U’ve got a calm, confident energy that feels nice to be around." },
-    { t:"🎶 Music taste", d:"The music u played… honestly it hit different." },
-    { t:"💬 Real talks", d:"I liked how we could just sit and talk properly." },
-    { t:"😌 Respect", d:"The way u carry urself… that’s attractive." },
-    { t:"🌙 Peace", d:"Even small moments feel peaceful with u." },
-    { t:"💗 Honest energy", d:"I like honesty more than anything, and I feel that with u." },
+  // VIBES (birthday edition)
+  const VIBES_OPEN = [
+    { t:"🎂 Today’s wish", d:"May this year be full of wins and happy moments." },
+    { t:"✨ New chapter", d:"28 looks good on u — new goals, new energy." },
+    { t:"🤍 Peace", d:"I hope u get calm days and real happiness." },
+    { t:"🌟 Growth", d:"More progress, more confidence, more success." },
+    { t:"🥳 Celebrate", d:"Eat good, laugh more, and enjoy ur people." },
+    { t:"🙏 Dua", d:"May Allah bless u with everything good. Ameen." },
   ];
 
   // ===== visuals =====
   const floatLayer = document.getElementById("floatLayer");
-  const heartEmojis = ["💗","💖","💘","💝","💞","💕","❤️","✨"];
+  const floatEmojis = ["🎂","🎉","✨","💖","💝","🎁","🥳","🤍"];
   function spawnFloat(){
     const h = document.createElement("div");
     h.className = "h";
-    h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+    h.textContent = floatEmojis[Math.floor(Math.random()*floatEmojis.length)];
     const size = 14 + Math.random()*22;
     h.style.fontSize = size + "px";
     h.style.left = (Math.random()*100) + "vw";
@@ -804,8 +877,8 @@ I’m with u always 🤍
   }
 
   const burst = document.getElementById("burst");
-  function burstAt(x, y, isYes){
-    const icons = isYes ? ["💖","💘","💞","✨","💕"] : ["✨","🌿","🤍","🌙","🍃"];
+  function burstAt(x, y, isOpen){
+    const icons = isOpen ? ["🎂","🎉","🎁","✨","🥳"] : ["✨","🤍","🌙","🍃","🌿"];
     for(let i=0;i<16;i++){
       const el = document.createElement("i");
       el.textContent = icons[Math.floor(Math.random()*icons.length)];
@@ -845,10 +918,10 @@ I’m with u always 🤍
 
   function setSteps(active){
     [st1,st2,st3,st4].forEach(s=>s.classList.remove("active"));
-    if(active==="ask"){ st1.classList.add("active"); modeText.textContent="Private Valentine"; }
-    if(active==="response"){ st2.classList.add("active"); modeText.textContent="Your msg"; }
+    if(active==="ask"){ st1.classList.add("active"); modeText.textContent="Birthday Surprise"; }
+    if(active==="response"){ st2.classList.add("active"); modeText.textContent="Your wish"; }
     if(active==="next"){ st3.classList.add("active"); modeText.textContent="Vibes"; }
-    if(active==="end"){ st4.classList.add("active"); modeText.textContent="Love"; }
+    if(active==="end"){ st4.classList.add("active"); modeText.textContent="🎂"; }
     if(active==="locked"){ modeText.textContent="Locked"; }
   }
 
@@ -867,7 +940,7 @@ I’m with u always 🤍
   function startTyping(text){
     currentText = text;
     if(typingTimer) clearInterval(typingTimer);
-   // typedText.textContent = "";
+    typedText.textContent = "";
     let i = 0;
     typingTimer = setInterval(()=>{
       typedText.textContent += (currentText[i] || "");
@@ -904,21 +977,22 @@ I’m with u always 🤍
 
   function pick(answer, ev){
     selected = answer;
-    yesBtn.style.opacity = (answer==="Yes") ? "1" : "0.65";
-    noBtn.style.opacity  = (answer==="No")  ? "1" : "0.65";
+    yesBtn.style.opacity = (answer==="Open") ? "1" : "0.65";
+    noBtn.style.opacity  = (answer==="Not now")  ? "1" : "0.65";
     nextBtn.disabled = false;
     setStatus("Now press Next 😌");
 
-    const btn = (answer==="Yes") ? yesBtn : noBtn;
+    const btn = (answer==="Open") ? yesBtn : noBtn;
     btn.classList.remove("selected");
     void btn.offsetWidth;
     btn.classList.add("selected");
     if(ev) addRipple(btn, ev);
-    if(ev) burstAt(ev.clientX, ev.clientY, answer==="Yes");
+    if(ev) burstAt(ev.clientX, ev.clientY, answer==="Open");
   }
 
-  yesBtn.addEventListener("click", (e)=> pick("Yes", e));
-  noBtn.addEventListener("click",  (e)=> pick("No", e));
+  // Map old ids to new labels
+  yesBtn.addEventListener("click", (e)=> pick("Open", e));
+  noBtn.addEventListener("click",  (e)=> pick("Not now", e));
 
   function submitToGoogleForm(answer){
     const url = `https://docs.google.com/forms/d/e/${FORM_ID}/formResponse`;
@@ -943,12 +1017,12 @@ I’m with u always 🤍
   const endSub = document.getElementById("endSub");
   const endPanel = document.getElementById("endPanel");
 
-  function renderYesVibes(){
-    nextTitle.innerHTML = `Little <span>things</span> I like 🤍`;
-    nextSub.textContent = "Just being honest 😌";
+  function renderOpenVibes(){
+    nextTitle.innerHTML = `Little <span>wishes</span> for u 🤍`;
+    nextSub.textContent = "28th chapter starts now 😌";
     nextBody.innerHTML = `
       <div class="grid2">
-        ${VIBES_YES.map(x => `
+        ${VIBES_OPEN.map(x => `
           <div class="pill">
             <h4>${x.t}</h4>
             <p>${x.d}</p>
@@ -958,56 +1032,57 @@ I’m with u always 🤍
     `;
   }
 
-  function renderNoVibes(){
+  function renderNotNowVibes(){
     nextTitle.innerHTML = `All good <span>Kashish</span> 🤍`;
-    nextSub.textContent = "Respect for being honest.";
+    nextSub.textContent = "Open it whenever u want.";
     nextBody.innerHTML = `
       <div class="panel" style="text-align:center;">
         <div style="font-size:60px; margin:18px 0;">🌿✨</div>
-        <p style="font-weight:950; line-height:1.55; color:rgba(247,242,255,.85); margin:0;">
-          No pressure at all.<br>
-          Thanks for checking this 😌
+        <p style="font-weight:800; line-height:1.55; color:rgba(247,242,255,.85); margin:0;">
+          No rush at all.<br>
+          Come back when u feel like 😌
         </p>
       </div>
     `;
   }
 
-  // IMPORTANT: put your big pic as love.jpg (or change filename here)
-  const LOVE_PIC = "her.jpeg";
+  // Big pic (same file)
+  const BDAY_PIC = "her.jpeg";
 
-  function renderYesEnd(){
-    const LOVE_PIC = "her.jpeg?v=5"; // bump v=6,7 if caching
+  function renderOpenEnd(){
+    const pic = "her.jpeg?v=5";
 
-endPanel.innerHTML = `
-  <div style="font-size:54px; margin:6px 0 6px;">💖✨</div>
+    endTitle.innerHTML = `🎂`;
+    endSub.textContent = "Hope u have the best day 😌";
 
-  <div class="heartPhotoWrap">
-    <div class="heartRing"></div>
-    <div class="heartClip">
-      <div class="photoZoom">
-        <img src="${LOVE_PIC}" alt="Kashish" onerror="this.onerror=null; this.src='her.jpg?v=5';">
+    endPanel.innerHTML = `
+      <div style="font-size:54px; margin:6px 0 6px;">🎉✨</div>
+
+      <div class="heartPhotoWrap">
+        <div class="heartRing"></div>
+        <div class="heartClip">
+          <div class="photoZoom">
+            <img src="${pic}" alt="Kashish" onerror="this.onerror=null; this.src='her.jpg?v=5';">
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
 
-  <div class="love">I love you</div>
-  <div class="divider"></div>
-  <div class="toast">Always & Forever 😌</div>
-`;
+      <div class="love">Happy 28th</div>
+      <div class="divider"></div>
+      <div class="toast">Enjoy ur day 🎁🤍</div>
+    `;
 
-
-    // extra celebration when opening LOVE screen
     confettiBurst();
   }
 
-  function renderNoEnd(){
+  function renderNotNowEnd(){
     endTitle.innerHTML = `Take care <span>Kashish</span> 🤍`;
     endSub.textContent = "Wishing u the best.";
     endPanel.innerHTML = `
       <div style="font-size:62px; margin:18px 0;">🌸</div>
-      <p style="font-weight:950; line-height:1.55; color:rgba(247,242,255,.85); margin:0;">
-        Good luck with everything.<br>
-        Have a nice day 😌
+      <p style="font-weight:800; line-height:1.55; color:rgba(247,242,255,.85); margin:0;">
+        Happy Birthday anyway 🎂<br>
+        Have a lovely day 😌
       </p>
     `;
   }
@@ -1021,7 +1096,7 @@ endPanel.innerHTML = `
   // Next click (SUBMIT ONCE)
   nextBtn.addEventListener("click", ()=>{
     if(!selected){
-      setStatus("Pick Yes or No first 😌");
+      setStatus("Tap Open or Not now first 😌");
       return;
     }
 
@@ -1033,23 +1108,23 @@ endPanel.innerHTML = `
     submitToGoogleForm(selected);
     lockSubmitted();
 
-    const isYes = (selected === "Yes");
+    const isOpen = (selected === "Open");
 
-    respTitle.innerHTML = isYes ? `U said <span>YES</span> 💖` : `U said <span>NO</span> 🤍`;
-    respSub.textContent = isYes ? "That made me smile 😌" : "Thank u for being honest.";
+    respTitle.innerHTML = isOpen ? `🎁 <span>Open</span>ed` : `😌 <span>Not now</span>`;
+    respSub.textContent = isOpen ? "Here’s ur birthday message 🎂" : "All good 😌";
 
-    if(isYes) confettiBurst();
-    startTyping(isYes ? SPECIAL_YES : SPECIAL_NO);
+    if(isOpen) confettiBurst();
+    startTyping(isOpen ? SPECIAL_OPEN : SPECIAL_NOTNOW);
 
-    if(isYes){
-      renderYesVibes();
-      renderYesEnd();
-      st3.textContent = "Vibes";
-      st4.textContent = "Love";
+    if(isOpen){
+      renderOpenVibes();
+      renderOpenEnd();
+      st3.textContent = "Wishes";
+      st4.textContent = "🎂";
     }else{
-      renderNoVibes();
-      renderNoEnd();
-      st3.textContent = "Respect";
+      renderNotNowVibes();
+      renderNotNowEnd();
+      st3.textContent = "Later";
       st4.textContent = "End";
     }
 
